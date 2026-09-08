@@ -1,0 +1,740 @@
+:root {
+  --liquid-accent: #ce790e;
+  --liquid-accent-deep: #8a4f05;
+  --liquid-accent-soft: rgba(206, 121, 14, 0.13);
+  --liquid-ink: #14213a;
+  --liquid-ink-soft: #465671;
+  --liquid-ink-muted: #74839f;
+  --liquid-glass: rgba(255, 255, 255, 0.58);
+  --liquid-glass-strong: rgba(255, 255, 255, 0.72);
+  --liquid-glass-soft: rgba(255, 255, 255, 0.38);
+  --liquid-line: rgba(255, 255, 255, 0.62);
+  --liquid-line-dark: rgba(31, 52, 92, 0.1);
+  --liquid-blur: 26px;
+}
+
+@keyframes liquid-orb-a {
+  from { transform: translate(0, 0); }
+  to { transform: translate(64px, 46px); }
+}
+
+@keyframes liquid-orb-b {
+  from { transform: translate(0, 0); }
+  to { transform: translate(-52px, 34px); }
+}
+
+@keyframes liquid-orb-c {
+  from { transform: translate(0, 0); }
+  to { transform: translate(34px, -54px); }
+}
+
+.edgar-app-shell {
+  min-height: 100vh;
+  position: relative;
+  isolation: isolate;
+  font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'SF Pro Text', Inter, 'Segoe UI', system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+.edgar-topbar,
+.edgar-mobile-nav,
+.edgar-main {
+  position: relative;
+  z-index: 1;
+}
+
+html[data-ui-style='glass'] .edgar-app-shell {
+  --background: hsl(216 38% 94%);
+  --foreground: hsl(222 49% 15%);
+  --card: hsl(210 50% 98%);
+  --card-foreground: hsl(222 49% 15%);
+  --popover: hsl(210 50% 98%);
+  --popover-foreground: hsl(222 49% 15%);
+  --primary: hsl(35 88% 41%);
+  --primary-foreground: #ffffff;
+  --secondary: hsl(216 35% 92%);
+  --secondary-foreground: hsl(222 49% 15%);
+  --muted: hsl(216 35% 92%);
+  --muted-foreground: hsl(218 18% 52%);
+  --accent: hsl(38 86% 90%);
+  --accent-foreground: hsl(34 88% 19%);
+  --border: hsl(217 29% 84%);
+  --input: hsl(217 29% 84%);
+  --input-background: rgba(255, 255, 255, 0.55);
+  --ring: hsl(35 88% 41%);
+  --edgar-ok: hsl(151 67% 36%);
+  --edgar-ok-soft: hsl(148 60% 90%);
+  --edgar-warn: hsl(35 88% 41%);
+  --edgar-warn-soft: hsl(38 90% 88%);
+  --edgar-err: hsl(4 70% 47%);
+  --edgar-err-soft: hsl(4 78% 93%);
+  --edgar-info: hsl(214 70% 50%);
+  --edgar-info-soft: hsl(214 70% 92%);
+  --edgar-shadow-sm: 0 18px 48px -34px rgb(31 52 92 / 0.42), 0 1px 0 rgb(255 255 255 / 0.72) inset;
+  --edgar-shadow-md: 0 26px 68px -38px rgb(31 52 92 / 0.48), 0 1px 0 rgb(255 255 255 / 0.82) inset;
+  color: var(--liquid-ink);
+  background:
+    radial-gradient(110% 80% at 12% 0%, #e3ebf6 0%, transparent 52%),
+    radial-gradient(100% 90% at 98% 6%, #dde6f2 0%, transparent 48%),
+    linear-gradient(165deg, #eef2f8, #e9eef5 48%, #eaeef4);
+}
+
+html[data-ui-style='glass'] .edgar-app-shell::before,
+html[data-ui-style='glass'] .edgar-app-shell::after,
+html[data-ui-style='glass'] .edgar-main::before {
+  content: '';
+  position: fixed;
+  z-index: -1;
+  pointer-events: none;
+  border-radius: 9999px;
+  filter: blur(60px);
+}
+
+html[data-ui-style='glass'] .edgar-app-shell::before {
+  top: -130px;
+  left: 6%;
+  width: 440px;
+  height: 440px;
+  opacity: 0.32;
+  background: #9cc0e8;
+  animation: liquid-orb-a 24s ease-in-out infinite alternate;
+}
+
+html[data-ui-style='glass'] .edgar-app-shell::after {
+  right: 8%;
+  bottom: -160px;
+  width: 480px;
+  height: 480px;
+  opacity: 0.3;
+  background: #a7d3d0;
+  animation: liquid-orb-b 28s ease-in-out infinite alternate;
+}
+
+html[data-ui-style='glass'] .edgar-main::before {
+  top: 30%;
+  left: 46%;
+  width: 380px;
+  height: 380px;
+  opacity: 0.26;
+  background: #b9c4e6;
+  animation: liquid-orb-c 32s ease-in-out infinite alternate;
+}
+
+html[data-ui-style='glass'] .edgar-topbar,
+html[data-ui-style='glass'] .edgar-mobile-nav {
+  color: var(--liquid-ink);
+  background: linear-gradient(150deg, rgb(255 255 255 / 0.6), rgb(255 255 255 / 0.36));
+  border-color: var(--liquid-line);
+  box-shadow: 0 1px 0 rgb(255 255 255 / 0.6) inset, 0 14px 32px -28px rgb(31 52 92 / 0.5);
+  backdrop-filter: blur(var(--liquid-blur)) saturate(160%);
+  -webkit-backdrop-filter: blur(var(--liquid-blur)) saturate(160%);
+}
+
+html[data-ui-style='glass'] .edgar-topbar-inner {
+  height: 60px;
+}
+
+html[data-ui-style='glass'] .edgar-logo-mark {
+  color: #ffffff;
+  background: linear-gradient(150deg, var(--liquid-accent), var(--liquid-accent-deep));
+  border-radius: 11px;
+  padding: 6px;
+  box-shadow: 0 1px 0 rgb(255 255 255 / 0.4) inset, 0 6px 16px -6px rgb(206 121 14 / 0.52);
+}
+
+html[data-ui-style='glass'] .edgar-nav-link {
+  color: var(--liquid-ink-soft);
+  background: transparent;
+  border-radius: 11px;
+}
+
+html[data-ui-style='glass'] .edgar-nav-link:hover {
+  color: var(--liquid-ink);
+  background: rgb(255 255 255 / 0.46);
+}
+
+html[data-ui-style='glass'] .edgar-nav-link-active {
+  color: var(--liquid-ink);
+  font-weight: 700;
+  background: linear-gradient(100deg, rgb(206 121 14 / 0.16), rgb(255 255 255 / 0.46));
+  box-shadow: 0 1px 0 rgb(255 255 255 / 0.6) inset;
+}
+
+html[data-ui-style='glass'] .edgar-user-avatar {
+  color: #157a52;
+  background: linear-gradient(150deg, rgb(214 243 228 / 0.9), rgb(198 236 216 / 0.7));
+  border: 1px solid rgb(31 157 99 / 0.28);
+}
+
+html[data-ui-style='glass'] .edgar-main {
+  padding-top: 26px;
+  padding-bottom: 40px;
+}
+
+html[data-ui-style='glass'] .edgar-app-shell [class*='bg-background'] {
+  background: transparent !important;
+}
+
+html[data-ui-style='glass'] .edgar-app-shell [class*='bg-card'],
+html[data-ui-style='glass'] .edgar-app-shell [class*='bg-popover'],
+html[data-ui-style='glass'] .edgar-app-shell [class~='bg-white'],
+html[data-ui-style='glass'] .edgar-app-shell [class~='bg-gray-50'],
+html[data-ui-style='glass'] .edgar-app-shell [class~='bg-gray-100'],
+html[data-ui-style='glass'] .edgar-app-shell [class*='bg-muted'],
+html[data-ui-style='glass'] .appearance-settings {
+  color: var(--liquid-ink) !important;
+  background: linear-gradient(150deg, rgb(255 255 255 / 0.68), rgb(255 255 255 / 0.38)) !important;
+  border-color: var(--liquid-line) !important;
+  box-shadow: var(--edgar-shadow-sm) !important;
+  backdrop-filter: blur(var(--liquid-blur)) saturate(160%);
+  -webkit-backdrop-filter: blur(var(--liquid-blur)) saturate(160%);
+}
+
+html[data-ui-style='glass'] .edgar-app-shell .rounded-lg,
+html[data-ui-style='glass'] .edgar-app-shell .rounded-xl,
+html[data-ui-style='glass'] .edgar-app-shell .rounded-2xl,
+html[data-ui-style='glass'] .appearance-settings {
+  border-radius: 22px !important;
+}
+
+html[data-ui-style='glass'] .edgar-app-shell .rounded-md,
+html[data-ui-style='glass'] .edgar-app-shell .rounded-sm {
+  border-radius: 11px !important;
+}
+
+html[data-ui-style='glass'] .edgar-app-shell button,
+html[data-ui-style='glass'] .edgar-app-shell input,
+html[data-ui-style='glass'] .edgar-app-shell textarea,
+html[data-ui-style='glass'] .edgar-app-shell select,
+html[data-ui-style='glass'] .edgar-app-shell [role='combobox'],
+html[data-ui-style='glass'] .edgar-app-shell [role='tab'] {
+  border-color: rgb(255 255 255 / 0.7) !important;
+  box-shadow: 0 1px 0 rgb(255 255 255 / 0.75) inset;
+}
+
+html[data-ui-style='glass'] .edgar-app-shell button:not(.edgar-nav-link):not(.appearance-option),
+html[data-ui-style='glass'] .edgar-app-shell [role='tab'] {
+  color: var(--liquid-ink) !important;
+  background: rgb(255 255 255 / 0.5) !important;
+}
+
+html[data-ui-style='glass'] .edgar-app-shell button:not(.edgar-nav-link):not(.appearance-option):hover,
+html[data-ui-style='glass'] .edgar-app-shell [role='tab']:hover {
+  background: rgb(255 255 255 / 0.72) !important;
+}
+
+html[data-ui-style='glass'] .edgar-app-shell button[class*='bg-primary'],
+html[data-ui-style='glass'] .edgar-app-shell button[class*='bg-[#1a1f36]'],
+html[data-ui-style='glass'] .edgar-app-shell [data-state='active'][role='tab'],
+html[data-ui-style='glass'] .edgar-app-shell .bg-primary,
+html[data-ui-style='glass'] .edgar-app-shell button[role='switch'][data-state='checked'] {
+  color: #ffffff !important;
+  background: linear-gradient(150deg, var(--liquid-accent), var(--liquid-accent-deep)) !important;
+  box-shadow: 0 1px 0 rgb(255 255 255 / 0.35) inset, 0 6px 16px -8px rgb(206 121 14 / 0.52) !important;
+}
+
+html[data-ui-style='glass'] .edgar-app-shell input,
+html[data-ui-style='glass'] .edgar-app-shell textarea,
+html[data-ui-style='glass'] .edgar-app-shell select,
+html[data-ui-style='glass'] .edgar-app-shell [role='combobox'] {
+  color: var(--liquid-ink) !important;
+  background: rgb(255 255 255 / 0.55) !important;
+}
+
+html[data-ui-style='glass'] .edgar-app-shell input::placeholder,
+html[data-ui-style='glass'] .edgar-app-shell textarea::placeholder {
+  color: var(--liquid-ink-muted) !important;
+}
+
+html[data-ui-style='glass'] .edgar-app-shell [class*='text-gray-'] {
+  color: var(--liquid-ink-muted) !important;
+}
+
+html[data-ui-style='glass'] .edgar-app-shell [class*='border-gray-'],
+html[data-ui-style='glass'] .edgar-app-shell .border,
+html[data-ui-style='glass'] .edgar-app-shell .border-border,
+html[data-ui-style='glass'] .edgar-app-shell .border-input {
+  border-color: var(--liquid-line-dark) !important;
+}
+
+html[data-ui-style='glass'] .edgar-app-shell .shadow,
+html[data-ui-style='glass'] .edgar-app-shell .shadow-sm,
+html[data-ui-style='glass'] .edgar-app-shell .shadow-md,
+html[data-ui-style='glass'] .edgar-app-shell .shadow-lg,
+html[data-ui-style='glass'] .edgar-app-shell .shadow-xl,
+html[data-ui-style='glass'] .edgar-app-shell .shadow-2xl {
+  box-shadow: var(--edgar-shadow-sm) !important;
+}
+
+html[data-ui-style='glass'] .edgar-app-shell table,
+html[data-ui-style='glass'] .edgar-app-shell [role='table'] {
+  overflow: hidden;
+  border-color: var(--liquid-line-dark) !important;
+}
+
+html[data-ui-style='glass'] .edgar-app-shell th,
+html[data-ui-style='glass'] .edgar-app-shell td {
+  border-color: var(--liquid-line-dark) !important;
+}
+
+html[data-ui-style='glass'] .edgar-app-shell th {
+  color: var(--liquid-ink-muted) !important;
+  background: rgb(255 255 255 / 0.38) !important;
+}
+
+html[data-ui-style='glass'] .edgar-app-shell td {
+  color: var(--liquid-ink-soft) !important;
+}
+
+html[data-ui-style='glass'] .edgar-app-shell tr:hover td {
+  background: rgb(255 255 255 / 0.36) !important;
+}
+
+html[data-ui-style='glass'] .edgar-app-shell [class*='bg-red'],
+html[data-ui-style='glass'] .edgar-app-shell [class*='bg-destructive'] {
+  background: var(--edgar-err-soft) !important;
+  color: var(--edgar-err) !important;
+}
+
+html[data-ui-style='glass'] .edgar-app-shell [class*='bg-green'],
+html[data-ui-style='glass'] .edgar-app-shell [class*='bg-emerald'] {
+  background: var(--edgar-ok-soft) !important;
+  color: var(--edgar-ok) !important;
+}
+
+html[data-ui-style='glass'] .edgar-app-shell [class*='bg-blue'],
+html[data-ui-style='glass'] .edgar-app-shell [class*='bg-cyan'] {
+  background: var(--edgar-info-soft) !important;
+  color: var(--edgar-info) !important;
+}
+
+html[data-ui-style='glass'] .edgar-app-shell [class*='bg-yellow'],
+html[data-ui-style='glass'] .edgar-app-shell [class*='bg-amber'],
+html[data-ui-style='glass'] .edgar-app-shell [class*='bg-orange'] {
+  background: var(--edgar-warn-soft) !important;
+  color: var(--edgar-warn) !important;
+}
+
+html[data-ui-style='glass'] .edgar-app-shell :is(.MuiPaper-root, .MuiCard-root, .MuiTableContainer-root) {
+  color: var(--liquid-ink) !important;
+  background: linear-gradient(150deg, rgb(255 255 255 / 0.68), rgb(255 255 255 / 0.38)) !important;
+  border-color: var(--liquid-line) !important;
+  border-radius: 22px !important;
+  box-shadow: var(--edgar-shadow-md) !important;
+  backdrop-filter: blur(var(--liquid-blur)) saturate(160%);
+  -webkit-backdrop-filter: blur(var(--liquid-blur)) saturate(160%);
+}
+
+html[data-ui-style='white'] .edgar-app-shell {
+  --background: hsl(0 0% 98%);
+  --foreground: hsl(0 0% 15%);
+  --card: #ffffff;
+  --card-foreground: hsl(0 0% 15%);
+  --popover: #ffffff;
+  --popover-foreground: hsl(0 0% 15%);
+  --primary: hsl(27 91% 54%);
+  --primary-foreground: #ffffff;
+  --secondary: hsl(0 0% 96%);
+  --secondary-foreground: hsl(0 0% 16%);
+  --muted: hsl(0 0% 95%);
+  --muted-foreground: hsl(0 0% 45%);
+  --accent: hsl(28 92% 95%);
+  --accent-foreground: hsl(24 84% 28%);
+  --border: hsl(220 9% 90%);
+  --input: hsl(220 9% 90%);
+  --input-background: #ffffff;
+  --ring: hsl(27 91% 54%);
+  --edgar-shadow-sm: 0 1px 2px rgb(0 0 0 / 0.04);
+  --edgar-shadow-md: 0 8px 24px -18px rgb(0 0 0 / 0.28), 0 1px 3px rgb(0 0 0 / 0.05);
+  color: var(--foreground);
+  background: var(--background);
+}
+
+html[data-ui-style='white'] .edgar-app-shell::before,
+html[data-ui-style='white'] .edgar-app-shell::after,
+html[data-ui-style='white'] .edgar-main::before {
+  display: none;
+  animation: none;
+}
+
+html[data-ui-style='white'] .edgar-topbar,
+html[data-ui-style='white'] .edgar-mobile-nav {
+  color: var(--foreground);
+  background: var(--card);
+  border-color: var(--border);
+  box-shadow: none;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+html[data-ui-style='white'] .edgar-topbar-inner {
+  height: 54px;
+}
+
+html[data-ui-style='white'] .edgar-logo-mark {
+  color: #ffffff;
+  background: var(--primary);
+  border-radius: 7px;
+  padding: 6px;
+  box-shadow: none;
+}
+
+html[data-ui-style='white'] .edgar-nav-link {
+  color: var(--muted-foreground);
+  background: transparent;
+  border-radius: 7px;
+}
+
+html[data-ui-style='white'] .edgar-nav-link:hover,
+html[data-ui-style='white'] .edgar-nav-link-active {
+  color: var(--foreground);
+  background: var(--muted);
+}
+
+html[data-ui-style='white'] .edgar-nav-link-active {
+  font-weight: 600;
+}
+
+html[data-ui-style='white'] .edgar-user-avatar {
+  color: var(--accent-foreground);
+  background: var(--accent);
+  border: 1px solid var(--border);
+}
+
+html[data-ui-style='white'] .edgar-main {
+  padding-top: 24px;
+  padding-bottom: 32px;
+}
+
+html[data-ui-style='white'] .edgar-app-shell [class*='bg-card'],
+html[data-ui-style='white'] .edgar-app-shell [class*='bg-popover'],
+html[data-ui-style='white'] .edgar-app-shell [class~='bg-white'],
+html[data-ui-style='white'] .appearance-settings {
+  color: var(--card-foreground) !important;
+  background: var(--card) !important;
+  border-color: var(--border) !important;
+  box-shadow: var(--edgar-shadow-sm) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+html[data-ui-style='white'] .edgar-app-shell [class~='bg-gray-50'],
+html[data-ui-style='white'] .edgar-app-shell [class~='bg-gray-100'],
+html[data-ui-style='white'] .edgar-app-shell [class*='bg-muted'] {
+  color: var(--foreground) !important;
+  background: var(--muted) !important;
+  border-color: var(--border) !important;
+  box-shadow: none !important;
+}
+
+html[data-ui-style='white'] .edgar-app-shell .rounded-lg,
+html[data-ui-style='white'] .edgar-app-shell .rounded-xl,
+html[data-ui-style='white'] .edgar-app-shell .rounded-2xl,
+html[data-ui-style='white'] .appearance-settings {
+  border-radius: 9px !important;
+}
+
+html[data-ui-style='white'] .edgar-app-shell .rounded-md,
+html[data-ui-style='white'] .edgar-app-shell .rounded-sm {
+  border-radius: 7px !important;
+}
+
+html[data-ui-style='white'] .edgar-app-shell button,
+html[data-ui-style='white'] .edgar-app-shell input,
+html[data-ui-style='white'] .edgar-app-shell textarea,
+html[data-ui-style='white'] .edgar-app-shell select,
+html[data-ui-style='white'] .edgar-app-shell [role='combobox'],
+html[data-ui-style='white'] .edgar-app-shell [role='tab'] {
+  border-color: var(--border) !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+html[data-ui-style='white'] .edgar-app-shell button:not(.edgar-nav-link):not(.appearance-option),
+html[data-ui-style='white'] .edgar-app-shell [role='tab'] {
+  color: var(--foreground) !important;
+  background: var(--card) !important;
+}
+
+html[data-ui-style='white'] .edgar-app-shell button[class*='bg-primary'],
+html[data-ui-style='white'] .edgar-app-shell button[class*='bg-[#1a1f36]'],
+html[data-ui-style='white'] .edgar-app-shell [data-state='active'][role='tab'],
+html[data-ui-style='white'] .edgar-app-shell .bg-primary,
+html[data-ui-style='white'] .edgar-app-shell button[role='switch'][data-state='checked'] {
+  color: var(--primary-foreground) !important;
+  background: var(--primary) !important;
+}
+
+html[data-ui-style='white'] .edgar-app-shell input,
+html[data-ui-style='white'] .edgar-app-shell textarea,
+html[data-ui-style='white'] .edgar-app-shell select,
+html[data-ui-style='white'] .edgar-app-shell [role='combobox'] {
+  color: var(--foreground) !important;
+  background: var(--card) !important;
+}
+
+html[data-ui-style='white'] .edgar-app-shell [class*='text-gray-'] {
+  color: var(--muted-foreground) !important;
+}
+
+html[data-ui-style='white'] .edgar-app-shell [class*='border-gray-'],
+html[data-ui-style='white'] .edgar-app-shell .border,
+html[data-ui-style='white'] .edgar-app-shell .border-border,
+html[data-ui-style='white'] .edgar-app-shell .border-input {
+  border-color: var(--border) !important;
+}
+
+html[data-ui-style='white'] .edgar-app-shell .shadow,
+html[data-ui-style='white'] .edgar-app-shell .shadow-sm,
+html[data-ui-style='white'] .edgar-app-shell .shadow-md,
+html[data-ui-style='white'] .edgar-app-shell .shadow-lg,
+html[data-ui-style='white'] .edgar-app-shell .shadow-xl,
+html[data-ui-style='white'] .edgar-app-shell .shadow-2xl {
+  box-shadow: var(--edgar-shadow-sm) !important;
+}
+
+html[data-ui-style='white'] .edgar-app-shell th,
+html[data-ui-style='white'] .edgar-app-shell td {
+  border-color: var(--border) !important;
+}
+
+html[data-ui-style='white'] .edgar-app-shell th {
+  color: var(--muted-foreground) !important;
+  background: var(--muted) !important;
+}
+
+html[data-ui-style='white'] .edgar-app-shell tr:hover td {
+  background: var(--muted) !important;
+}
+
+html[data-ui-style='white'] .edgar-app-shell :is(.MuiPaper-root, .MuiCard-root, .MuiTableContainer-root) {
+  color: var(--foreground) !important;
+  background: var(--card) !important;
+  border-color: var(--border) !important;
+  border-radius: 9px !important;
+  box-shadow: var(--edgar-shadow-sm) !important;
+}
+
+html[data-ui-style='glass'] body > [data-radix-popper-content-wrapper] [role='listbox'],
+html[data-ui-style='glass'] body > [data-radix-popper-content-wrapper] [role='menu'],
+html[data-ui-style='glass'] body > [data-radix-popper-content-wrapper] [cmdk-list],
+html[data-ui-style='glass'] body > [data-radix-portal] [role='dialog'],
+html[data-ui-style='glass'] body > [data-radix-portal] [role='alertdialog'],
+html[data-ui-style='glass'] .MuiPopover-paper,
+html[data-ui-style='glass'] .MuiMenu-paper,
+html[data-ui-style='glass'] .MuiDialog-paper {
+  color: var(--liquid-ink) !important;
+  background: linear-gradient(150deg, rgb(255 255 255 / 0.92), rgb(255 255 255 / 0.68)) !important;
+  border: 1px solid var(--liquid-line) !important;
+  border-radius: 18px !important;
+  box-shadow: 0 26px 68px -38px rgb(31 52 92 / 0.48), 0 1px 0 rgb(255 255 255 / 0.82) inset !important;
+  backdrop-filter: blur(var(--liquid-blur)) saturate(160%);
+  -webkit-backdrop-filter: blur(var(--liquid-blur)) saturate(160%);
+}
+
+html[data-ui-style='white'] body > [data-radix-popper-content-wrapper] [role='listbox'],
+html[data-ui-style='white'] body > [data-radix-popper-content-wrapper] [role='menu'],
+html[data-ui-style='white'] body > [data-radix-popper-content-wrapper] [cmdk-list],
+html[data-ui-style='white'] body > [data-radix-portal] [role='dialog'],
+html[data-ui-style='white'] body > [data-radix-portal] [role='alertdialog'],
+html[data-ui-style='white'] .MuiPopover-paper,
+html[data-ui-style='white'] .MuiMenu-paper,
+html[data-ui-style='white'] .MuiDialog-paper {
+  color: hsl(0 0% 15%) !important;
+  background: #ffffff !important;
+  border: 1px solid hsl(220 9% 90%) !important;
+  border-radius: 9px !important;
+  box-shadow: 0 8px 24px -18px rgb(0 0 0 / 0.28), 0 1px 3px rgb(0 0 0 / 0.05) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+.appearance-settings {
+  border: 1px solid var(--border);
+  padding: 24px;
+}
+
+.appearance-settings-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.appearance-settings-header h2 {
+  margin-bottom: 4px;
+}
+
+.appearance-settings-header p {
+  color: var(--muted-foreground);
+  font-size: 0.875rem;
+}
+
+.appearance-current {
+  flex: 0 0 auto;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 4px 10px;
+  color: var(--accent-foreground);
+  background: var(--accent);
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.appearance-options {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.appearance-option {
+  overflow: hidden;
+  border: 1px solid var(--border) !important;
+  border-radius: 10px;
+  text-align: left;
+  transition: border-color 160ms ease, box-shadow 160ms ease, transform 160ms ease;
+}
+
+.appearance-option:hover {
+  transform: translateY(-1px);
+}
+
+.appearance-option-selected {
+  border-color: var(--primary) !important;
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--primary) 18%, transparent) !important;
+}
+
+.appearance-option-copy {
+  display: block;
+  padding: 16px;
+}
+
+.appearance-option-title-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.appearance-option-title {
+  color: var(--foreground);
+  font-size: 1rem;
+  font-weight: 650;
+}
+
+.appearance-option-description {
+  display: block;
+  margin-top: 5px;
+  color: var(--muted-foreground);
+  font-size: 0.875rem;
+  line-height: 1.45;
+}
+
+.appearance-selected-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  border-radius: 999px;
+  padding: 3px 8px;
+  color: var(--accent-foreground);
+  background: var(--accent);
+  font-size: 0.7rem;
+  font-weight: 700;
+}
+
+.ui-preset-preview {
+  display: grid;
+  grid-template-columns: 28% 1fr;
+  height: 92px;
+  overflow: hidden;
+  border-bottom: 1px solid var(--border);
+  background: var(--background);
+}
+
+.ui-preset-preview-sidebar {
+  border-right: 1px solid currentColor;
+  opacity: 0.16;
+}
+
+.ui-preset-preview-main {
+  display: grid;
+  grid-template-rows: 20px 1fr;
+}
+
+.ui-preset-preview-topbar {
+  border-bottom: 1px solid currentColor;
+  opacity: 0.16;
+}
+
+.ui-preset-preview-content {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 7px;
+  padding: 10px;
+}
+
+.ui-preset-preview-card {
+  border: 1px solid var(--border);
+  background: var(--card);
+}
+
+.ui-preset-preview[data-preview='white'] {
+  border-radius: 9px;
+  background: #fafafa;
+  color: #242424;
+}
+
+.ui-preset-preview[data-preview='white'] .ui-preset-preview-card {
+  border-radius: 7px;
+  box-shadow: 0 1px 2px rgb(0 0 0 / 0.04);
+}
+
+.ui-preset-preview[data-preview='glass'] {
+  border-radius: 18px;
+  background: linear-gradient(145deg, #e5edf7, #eef2f7);
+  color: #14213a;
+}
+
+.ui-preset-preview[data-preview='glass'] .ui-preset-preview-card {
+  border-radius: 14px;
+  background: rgb(255 255 255 / 0.62);
+  box-shadow: 0 10px 24px -18px rgb(31 52 92 / 0.55);
+}
+
+.edgar-settings-route .flex.items-center.justify-between:has(.lucide-sun),
+.edgar-settings-route .flex.items-center.justify-between:has(.lucide-moon) {
+  display: none !important;
+}
+
+@media (max-width: 767px) {
+  .appearance-settings-header {
+    flex-direction: column;
+  }
+
+  .appearance-options {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 1023px) {
+  html[data-ui-style='glass'] .edgar-main,
+  html[data-ui-style='white'] .edgar-main {
+    padding-top: 20px;
+    padding-bottom: 32px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html[data-ui-style='glass'] .edgar-app-shell::before,
+  html[data-ui-style='glass'] .edgar-app-shell::after,
+  html[data-ui-style='glass'] .edgar-main::before {
+    animation: none !important;
+  }
+
+  .appearance-option {
+    transition: none;
+  }
+}
