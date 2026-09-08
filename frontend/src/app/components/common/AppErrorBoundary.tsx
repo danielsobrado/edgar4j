@@ -29,7 +29,7 @@ export class AppErrorBoundary extends React.Component<AppErrorBoundaryProps, App
   render() {
     if (this.state.hasError) {
       return (
-        <div className="min-h-screen bg-gray-50 px-4 py-16">
+        <div className="edgar-app-shell min-h-screen px-4 py-16">
           <div className="mx-auto max-w-lg rounded-xl border border-gray-200 bg-white p-8 text-center shadow-sm">
             <h1 className="text-xl font-semibold text-gray-900">Something went wrong</h1>
             <p className="mt-3 text-sm text-gray-600">

@@ -1,0 +1,245 @@
+/* Compatibility rules for legacy Tailwind classes used throughout edgar4j. */
+
+html[data-ui-style='glass'] {
+  color-scheme: light;
+  --background: hsl(216 38% 94%);
+  --foreground: hsl(222 49% 15%);
+  --card: hsl(210 50% 98%);
+  --card-foreground: hsl(222 49% 15%);
+  --popover: hsl(210 50% 98%);
+  --popover-foreground: hsl(222 49% 15%);
+  --primary: hsl(35 88% 41%);
+  --primary-foreground: #ffffff;
+  --secondary: hsl(216 35% 92%);
+  --secondary-foreground: hsl(222 49% 15%);
+  --muted: hsl(216 35% 92%);
+  --muted-foreground: hsl(218 18% 52%);
+  --accent: hsl(38 86% 90%);
+  --accent-foreground: hsl(34 88% 19%);
+  --border: hsl(217 29% 84%);
+  --input: hsl(217 29% 84%);
+  --input-background: rgba(255, 255, 255, 0.55);
+  --ring: hsl(35 88% 41%);
+  --edgar-ok: hsl(151 67% 36%);
+  --edgar-ok-soft: hsl(148 60% 90%);
+  --edgar-warn: hsl(35 88% 41%);
+  --edgar-warn-soft: hsl(38 90% 88%);
+  --edgar-err: hsl(4 70% 47%);
+  --edgar-err-soft: hsl(4 78% 93%);
+  --edgar-info: hsl(214 70% 50%);
+  --edgar-info-soft: hsl(214 70% 92%);
+}
+
+html[data-ui-style='white'] {
+  color-scheme: light;
+  --background: hsl(0 0% 98%);
+  --foreground: hsl(0 0% 15%);
+  --card: #ffffff;
+  --card-foreground: hsl(0 0% 15%);
+  --popover: #ffffff;
+  --popover-foreground: hsl(0 0% 15%);
+  --primary: hsl(27 91% 54%);
+  --primary-foreground: #ffffff;
+  --secondary: hsl(0 0% 96%);
+  --secondary-foreground: hsl(0 0% 16%);
+  --muted: hsl(0 0% 95%);
+  --muted-foreground: hsl(0 0% 45%);
+  --accent: hsl(28 92% 95%);
+  --accent-foreground: hsl(24 84% 28%);
+  --border: hsl(220 9% 90%);
+  --input: hsl(220 9% 90%);
+  --input-background: #ffffff;
+  --ring: hsl(27 91% 54%);
+  --edgar-ok: hsl(151 67% 36%);
+  --edgar-ok-soft: hsl(148 60% 90%);
+  --edgar-warn: hsl(35 88% 41%);
+  --edgar-warn-soft: hsl(38 90% 88%);
+  --edgar-err: hsl(4 70% 47%);
+  --edgar-err-soft: hsl(4 78% 93%);
+  --edgar-info: hsl(214 70% 50%);
+  --edgar-info-soft: hsl(214 70% 92%);
+}
+
+/* Preserve the legacy text hierarchy instead of flattening every gray token to muted text. */
+html[data-ui-style='glass'] .edgar-app-shell :is([class~='text-gray-950'], [class~='text-gray-900'], [class~='text-gray-800']) {
+  color: var(--liquid-ink) !important;
+}
+
+html[data-ui-style='glass'] .edgar-app-shell :is([class~='text-gray-700'], [class~='text-gray-600']) {
+  color: var(--liquid-ink-soft) !important;
+}
+
+html[data-ui-style='glass'] .edgar-app-shell :is([class~='text-gray-500'], [class~='text-gray-400'], [class~='text-gray-300']) {
+  color: var(--liquid-ink-muted) !important;
+}
+
+html[data-ui-style='white'] .edgar-app-shell :is([class~='text-gray-950'], [class~='text-gray-900'], [class~='text-gray-800'], [class~='text-gray-700']) {
+  color: var(--foreground) !important;
+}
+
+html[data-ui-style='white'] .edgar-app-shell :is([class~='text-gray-600'], [class~='text-gray-500'], [class~='text-gray-400'], [class~='text-gray-300']) {
+  color: var(--muted-foreground) !important;
+}
+
+/* Solid blue tokens are actions, selected states, or progress indicators in this codebase. */
+html[data-ui-style='glass'] .edgar-app-shell :is([class~='bg-blue-500'], [class~='bg-blue-600'], [class~='bg-blue-700']) {
+  color: #ffffff !important;
+  background: linear-gradient(150deg, var(--liquid-accent), var(--liquid-accent-deep)) !important;
+  border-color: var(--liquid-accent) !important;
+}
+
+html[data-ui-style='white'] .edgar-app-shell :is([class~='bg-blue-500'], [class~='bg-blue-600'], [class~='bg-blue-700']) {
+  color: var(--primary-foreground) !important;
+  background: var(--primary) !important;
+  border-color: var(--primary) !important;
+}
+
+html[data-ui-style='glass'] .edgar-app-shell :is(button, a, [role='button'])[class~='bg-blue-600']:hover,
+html[data-ui-style='glass'] .edgar-app-shell :is(button, a, [role='button'])[class~='bg-blue-500']:hover {
+  background: linear-gradient(150deg, var(--liquid-accent-deep), var(--liquid-accent)) !important;
+}
+
+html[data-ui-style='white'] .edgar-app-shell :is(button, a, [role='button'])[class~='bg-blue-600']:hover,
+html[data-ui-style='white'] .edgar-app-shell :is(button, a, [role='button'])[class~='bg-blue-500']:hover {
+  background: color-mix(in srgb, var(--primary) 88%, #000000) !important;
+}
+
+html[data-ui-style='glass'] .edgar-app-shell [class~='border-blue-600'],
+html[data-ui-style='white'] .edgar-app-shell [class~='border-blue-600'] {
+  border-color: var(--primary) !important;
+}
+
+/* Keep success/error/warning progress and solid states readable. */
+html[data-ui-style='glass'] .edgar-app-shell :is([class~='bg-green-500'], [class~='bg-green-600'], [class~='bg-emerald-500'], [class~='bg-emerald-600']),
+html[data-ui-style='white'] .edgar-app-shell :is([class~='bg-green-500'], [class~='bg-green-600'], [class~='bg-emerald-500'], [class~='bg-emerald-600']) {
+  color: #ffffff !important;
+  background: var(--edgar-ok) !important;
+}
+
+html[data-ui-style='glass'] .edgar-app-shell :is([class~='bg-red-500'], [class~='bg-red-600']),
+html[data-ui-style='white'] .edgar-app-shell :is([class~='bg-red-500'], [class~='bg-red-600']) {
+  color: #ffffff !important;
+  background: var(--edgar-err) !important;
+}
+
+html[data-ui-style='glass'] .edgar-app-shell :is([class~='bg-yellow-500'], [class~='bg-amber-500'], [class~='bg-orange-500']),
+html[data-ui-style='white'] .edgar-app-shell :is([class~='bg-yellow-500'], [class~='bg-amber-500'], [class~='bg-orange-500']) {
+  color: #ffffff !important;
+  background: var(--edgar-warn) !important;
+}
+
+/* Variant classes contain bg-* text but must not be treated as an active background before the state applies. */
+html[data-ui-style='glass'] .edgar-app-shell button[class*='hover:bg-blue-']:not([class~='bg-blue-500']):not([class~='bg-blue-600']):not([class~='bg-blue-700']) {
+  background: rgb(255 255 255 / 0.5) !important;
+}
+
+html[data-ui-style='glass'] .edgar-app-shell button[class*='hover:bg-blue-']:not([class~='bg-blue-500']):not([class~='bg-blue-600']):not([class~='bg-blue-700']):hover {
+  background: var(--liquid-accent-soft) !important;
+}
+
+html[data-ui-style='white'] .edgar-app-shell button[class*='hover:bg-blue-']:not([class~='bg-blue-500']):not([class~='bg-blue-600']):not([class~='bg-blue-700']) {
+  background: var(--card) !important;
+}
+
+html[data-ui-style='white'] .edgar-app-shell button[class*='hover:bg-blue-']:not([class~='bg-blue-500']):not([class~='bg-blue-600']):not([class~='bg-blue-700']):hover {
+  background: var(--accent) !important;
+}
+
+html[data-ui-style='glass'] .edgar-app-shell button[class*='hover:bg-red-']:not([class~='bg-red-500']):not([class~='bg-red-600']) {
+  background: rgb(255 255 255 / 0.5) !important;
+}
+
+html[data-ui-style='white'] .edgar-app-shell button[class*='hover:bg-red-']:not([class~='bg-red-500']):not([class~='bg-red-600']) {
+  background: var(--card) !important;
+}
+
+html[data-ui-style='glass'] .edgar-app-shell button[class*='hover:bg-red-']:hover,
+html[data-ui-style='white'] .edgar-app-shell button[class*='hover:bg-red-']:hover {
+  background: var(--edgar-err-soft) !important;
+}
+
+html[data-ui-style='glass'] .edgar-app-shell tr[class*='hover:bg-blue-']:not([class~='bg-gray-50']):not([class~='bg-gray-100']) {
+  background: transparent !important;
+}
+
+html[data-ui-style='glass'] .edgar-app-shell tr[class~='bg-gray-50'][class*='hover:bg-blue-'],
+html[data-ui-style='glass'] .edgar-app-shell tr[class~='bg-gray-100'][class*='hover:bg-blue-'] {
+  background: rgb(255 255 255 / 0.38) !important;
+}
+
+html[data-ui-style='white'] .edgar-app-shell tr[class*='hover:bg-blue-']:not([class~='bg-gray-50']):not([class~='bg-gray-100']) {
+  background: transparent !important;
+}
+
+html[data-ui-style='white'] .edgar-app-shell tr[class~='bg-gray-50'][class*='hover:bg-blue-'],
+html[data-ui-style='white'] .edgar-app-shell tr[class~='bg-gray-100'][class*='hover:bg-blue-'] {
+  background: var(--muted) !important;
+}
+
+/* Radix switches often encode the checked color as a data-state Tailwind variant. */
+html[data-ui-style='glass'] .edgar-app-shell button[role='switch'][data-state='unchecked'] {
+  color: var(--liquid-ink) !important;
+  background: rgb(31 52 92 / 0.12) !important;
+  box-shadow: 0 1px 0 rgb(255 255 255 / 0.55) inset !important;
+}
+
+html[data-ui-style='white'] .edgar-app-shell button[role='switch'][data-state='unchecked'] {
+  color: var(--foreground) !important;
+  background: var(--muted) !important;
+}
+
+html[data-ui-style='glass'] .edgar-app-shell button[role='switch'][data-state='checked'] {
+  color: #ffffff !important;
+  background: linear-gradient(150deg, var(--liquid-accent), var(--liquid-accent-deep)) !important;
+}
+
+html[data-ui-style='white'] .edgar-app-shell button[role='switch'][data-state='checked'] {
+  color: var(--primary-foreground) !important;
+  background: var(--primary) !important;
+}
+
+html[data-ui-style='white'] .edgar-app-shell button:not(.edgar-nav-link):not(.appearance-option):not([role='switch']):hover {
+  background: var(--muted) !important;
+}
+
+/* Primary and destructive hover states must beat the generic white-button hover rule. */
+html[data-ui-style='white'] .edgar-app-shell :is(button, a, [role='button'])[class~='bg-blue-600']:hover,
+html[data-ui-style='white'] .edgar-app-shell :is(button, a, [role='button'])[class~='bg-blue-500']:hover {
+  color: var(--primary-foreground) !important;
+  background: color-mix(in srgb, var(--primary) 88%, #000000) !important;
+}
+
+html[data-ui-style='glass'] .edgar-app-shell :is(button, a, [role='button'])[class~='bg-red-600']:hover,
+html[data-ui-style='white'] .edgar-app-shell :is(button, a, [role='button'])[class~='bg-red-600']:hover {
+  color: #ffffff !important;
+  background: color-mix(in srgb, var(--edgar-err) 88%, #000000) !important;
+}
+
+/* Portalled controls inherit theme tokens from html and receive the same interaction treatment. */
+html[data-ui-style='glass'] body > [data-radix-popper-content-wrapper] :is([role='menuitem'], [role='option'], [cmdk-item]) {
+  color: var(--liquid-ink-soft) !important;
+  border-radius: 11px !important;
+}
+
+html[data-ui-style='glass'] body > [data-radix-popper-content-wrapper] :is([role='menuitem'], [role='option'], [cmdk-item]):is(:hover, [data-highlighted], [aria-selected='true']) {
+  color: var(--liquid-ink) !important;
+  background: rgb(255 255 255 / 0.64) !important;
+}
+
+html[data-ui-style='white'] body > [data-radix-popper-content-wrapper] :is([role='menuitem'], [role='option'], [cmdk-item]) {
+  color: var(--foreground) !important;
+  border-radius: 7px !important;
+}
+
+html[data-ui-style='white'] body > [data-radix-popper-content-wrapper] :is([role='menuitem'], [role='option'], [cmdk-item]):is(:hover, [data-highlighted], [aria-selected='true']) {
+  color: var(--foreground) !important;
+  background: var(--muted) !important;
+}
+
+html[data-ui-style='glass'] :is(.MuiMenuItem-root:hover, .MuiMenuItem-root.Mui-selected) {
+  background: rgb(255 255 255 / 0.64) !important;
+}
+
+html[data-ui-style='white'] :is(.MuiMenuItem-root:hover, .MuiMenuItem-root.Mui-selected) {
+  background: var(--muted) !important;
+}

@@ -1,0 +1,26 @@
+/* Interaction states that need to beat the legacy migration's generic button rules. */
+
+html[data-ui-style='glass'] .edgar-app-shell button[class*='bg-[#1a1f36]']:is(:hover, :focus-visible),
+html[data-ui-style='glass'] .edgar-app-shell button[class*='bg-primary']:is(:hover, :focus-visible) {
+  color: #ffffff !important;
+  background: linear-gradient(150deg, var(--liquid-accent-deep), var(--liquid-accent)) !important;
+}
+
+html[data-ui-style='white'] .edgar-app-shell button[class*='bg-[#1a1f36]']:is(:hover, :focus-visible),
+html[data-ui-style='white'] .edgar-app-shell button[class*='bg-primary']:is(:hover, :focus-visible) {
+  color: var(--primary-foreground) !important;
+  background: color-mix(in srgb, var(--primary) 88%, #000000) !important;
+}
+
+html[data-ui-style='glass'] .edgar-app-shell button[class*='hover:bg-orange-']:not([class~='bg-orange-500']):not([class~='bg-orange-600']) {
+  background: rgb(255 255 255 / 0.5) !important;
+}
+
+html[data-ui-style='white'] .edgar-app-shell button[class*='hover:bg-orange-']:not([class~='bg-orange-500']):not([class~='bg-orange-600']) {
+  background: var(--card) !important;
+}
+
+html[data-ui-style='glass'] .edgar-app-shell button[class*='hover:bg-orange-']:hover,
+html[data-ui-style='white'] .edgar-app-shell button[class*='hover:bg-orange-']:hover {
+  background: var(--edgar-warn-soft) !important;
+}
