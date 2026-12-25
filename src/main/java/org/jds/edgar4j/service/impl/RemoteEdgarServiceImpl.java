@@ -7,6 +7,7 @@ import java.util.List;
 import java.util.Locale;
 import java.util.Set;
 import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
 import java.time.temporal.ChronoUnit;
 import java.util.stream.Collectors;
 
@@ -37,6 +38,7 @@ public class RemoteEdgarServiceImpl implements RemoteEdgarService {
     private static final int MAX_REMOTE_SEARCH_LIMIT = 500;
     private static final long MAX_REMOTE_RANGE_DAYS = 366;
     private static final String DAILY_INDEX_HEADER = "CIK|Company Name|Form Type|Date Filed|Filename";
+    private static final String DAILY_INDEX_HEADER_SPACED = "CIK|Company Name|Form Type|Date Filed|File Name";
 
     private final SecApiClient secApiClient;
     private final SecApiConfig secApiConfig;
@@ -196,7 +198,7 @@ public class RemoteEdgarServiceImpl implements RemoteEdgarService {
             }
 
             if (!inDataSection) {
-                if (DAILY_INDEX_HEADER.equalsIgnoreCase(line)) {
+                if (isDailyIndexHeader(line)) {
                     inDataSection = true;
                 }
                 continue;
@@ -346,9 +348,21 @@ public class RemoteEdgarServiceImpl implements RemoteEdgarService {
         return cikFilters.contains(cik);
     }
 
+    private boolean isDailyIndexHeader(String line) {
+        return DAILY_INDEX_HEADER.equalsIgnoreCase(line)
+                || DAILY_INDEX_HEADER_SPACED.equalsIgnoreCase(line);
+    }
+
     private LocalDate parseDailyIndexDate(String value, LocalDate fallbackDate) {
+        if (value == null || value.isBlank()) {
+            return fallbackDate;
+        }
+        String trimmed = value.trim();
         try {
-            return LocalDate.parse(value.trim());
+            if (trimmed.length() == 8 && trimmed.chars().allMatch(Character::isDigit)) {
+                return LocalDate.parse(trimmed, DateTimeFormatter.BASIC_ISO_DATE);
+            }
+            return LocalDate.parse(trimmed);
         } catch (Exception e) {
             log.debug("Failed to parse filing date '{}' from daily index, falling back to {}", value, fallbackDate);
             return fallbackDate;

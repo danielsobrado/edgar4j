@@ -162,4 +162,39 @@ class RemoteEdgarServiceImplTest {
         assertEquals(2, response.getSearchedDateCount());
         assertTrue(response.isTruncated());
     }
+
+    @Test
+    @DisplayName("searchRemoteFilings should parse SEC daily index header with spaced File Name and YYYYMMDD dates")
+    void searchRemoteFilingsShouldParseSpacedHeaderAndBasicIsoDates() {
+        SecApiClient secApiClient = mock(SecApiClient.class);
+        RemoteEdgarServiceImpl remoteEdgarService = createService(secApiClient);
+
+        LocalDate indexDate = LocalDate.of(2026, 12, 23);
+        String secDailyIndex = """
+                Description:           Daily Index of EDGAR Dissemination Feed
+                Last Data Received:    Dec 23, 2026
+                Comments:              webmaster@sec.gov
+                Anonymous FTP:         ftp://ftp.sec.gov/edgar/
+
+                CIK|Company Name|Form Type|Date Filed|File Name
+                --------------------------------------------------------------------------------
+                1000275|ROYAL BANK OF CANADA|424B2|20261223|edgar/data/1000275/0000950103-26-019696.txt
+                320193|Apple Inc.|4|20261223|edgar/data/320193/0000320193-26-000123.txt
+                789019|MICROSOFT CORP|4/A|20261223|edgar/data/789019/0000789019-26-000456.txt
+                """;
+
+        when(secApiClient.fetchDailyMasterIndex(indexDate)).thenReturn(Optional.of(secDailyIndex));
+
+        RemoteFilingSearchResponse response = remoteEdgarService.searchRemoteFilings(RemoteFilingSearchRequest.builder()
+                .formType("4")
+                .dateFrom(indexDate)
+                .dateTo(indexDate)
+                .limit(10)
+                .build());
+
+        assertEquals(2, response.getTotalMatches());
+        assertEquals(2, response.getReturnedMatches());
+        assertEquals(2, response.getUniqueCompanyCount());
+        assertEquals("2026-12-23", response.getFilings().get(0).getFilingDate());
+    }
 }
