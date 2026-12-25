@@ -58,6 +58,20 @@ describe('Dashboard', () => {
     } as never);
   });
 
+  it('renders Quick Search as a compact single-line form', () => {
+    render(
+      <MemoryRouter>
+        <Dashboard />
+      </MemoryRouter>,
+    );
+
+    const input = screen.getByLabelText('Quick Search');
+    const form = input.closest('form');
+    expect(form).not.toBeNull();
+    expect(form).toHaveClass('flex', 'items-center');
+    expect(screen.getByRole('button', { name: 'Search' })).toBeInTheDocument();
+  });
+
   it('renders the top insider purchases widget on the dashboard', () => {
     render(
       <MemoryRouter>

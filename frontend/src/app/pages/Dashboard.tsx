@@ -51,22 +51,29 @@ export function Dashboard() {
   return (
     <div className="space-y-6">
       {/* Quick Search */}
-      <div className="bg-white rounded-lg shadow-sm p-6">
-        <h2 className="mb-4">Quick Search</h2>
-        <form onSubmit={handleQuickSearch} className="flex gap-2">
-          <div className="flex-1 relative">
-            <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400" />
+      <div className="bg-white rounded-lg shadow-sm px-4 py-3">
+        <form onSubmit={handleQuickSearch} className="flex items-center gap-3">
+          <label
+            htmlFor="dashboard-quick-search"
+            className="hidden sm:block shrink-0 text-sm font-semibold text-gray-800 whitespace-nowrap"
+          >
+            Quick Search
+          </label>
+          <div className="flex-1 min-w-0 relative">
+            <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400" />
             <input
+              id="dashboard-quick-search"
               type="text"
               value={quickSearch}
               onChange={(e) => setQuickSearch(e.target.value)}
               placeholder="Company name, ticker, or CIK..."
-              className="w-full pl-10 pr-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+              aria-label="Quick Search"
+              className="w-full pl-9 pr-3 py-1.5 text-sm border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
             />
           </div>
           <button
             type="submit"
-            className="px-6 py-2 bg-[#1a1f36] text-white rounded-md hover:bg-[#252b47] transition-colors"
+            className="shrink-0 px-4 py-1.5 text-sm bg-[#1a1f36] text-white rounded-md hover:bg-[#252b47] transition-colors"
           >
             Search
           </button>

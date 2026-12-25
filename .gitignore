@@ -99,7 +99,8 @@ build.log
 start_log*.txt
 staging-logs/
 frontend/.cache/
-coverage/
+/coverage/
+frontend/coverage/
 *.tmp
 *.temp
 *.tmp.txt
